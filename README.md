@@ -1,6 +1,8 @@
 # inja-skills
 
-Skills for [Claude Code](https://claude.com/claude-code) that set how it plans, writes, tests and commits code. Each skill stands alone: install all of them or only the ones you want.
+Agent skills that set how an AI coding agent plans, writes, tests and commits code. Each skill stands alone: install all of them or only the ones you want.
+
+They use the open [Agent Skills](https://agentskills.io) format (a folder with a `SKILL.md`), so they work in [Claude Code](https://claude.com/claude-code) and in other tools that read that format.
 
 | Skill | What it does |
 |---|---|
@@ -16,16 +18,14 @@ Skills for [Claude Code](https://claude.com/claude-code) that set how it plans, 
 
 ## Install
 
-### As a plugin
-
-In Claude Code:
+### Claude Code: as a plugin
 
 ```
 /plugin marketplace add m-shoa/inja-skills
 /plugin install inja@inja-skills
 ```
 
-### As personal skills
+### Claude Code: as personal skills
 
 Clone the repo and link the skills into `~/.claude/skills`:
 
@@ -38,6 +38,10 @@ cd inja-skills
 The script makes one symlink per skill, so a `git pull` updates them. It never overwrites a folder that is not a link.
 
 To install only some skills, copy their folders from `skills/` into `~/.claude/skills/`.
+
+### Other tools
+
+Copy the folders you want from `skills/` into the skills folder your tool reads. The `.claude-plugin/` folder is only for Claude Code and can be ignored.
 
 ## License
 
