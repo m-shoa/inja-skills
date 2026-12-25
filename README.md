@@ -1,0 +1,44 @@
+# inja-skills
+
+Skills for [Claude Code](https://claude.com/claude-code) that set how it plans, writes, tests and commits code. Each skill stands alone: install all of them or only the ones you want.
+
+| Skill | What it does |
+|---|---|
+| `inja-task-plan` | Phase 1: reads the code, asks open questions and writes a resumable plan into `TODO.md` before any code is written. |
+| `inja-task-execute` | Phase 2: carries out the approved plan step by step, ticks and commits each step, ends with a short report. |
+| `inja-coding-style` | General coding rules: match the existing style, smallest change, no extra helpers or files, short English comments. |
+| `inja-coding-style-django` | Django rules for models, forms, views, URLs, templates, admin, settings, signals and migrations. |
+| `inja-tests` | What to test: the valid path plus duplicate, invalid, unsafe and unauthorized input, wrong states and failing dependencies. |
+| `inja-tests-django` | Django test layout: a `tests/` package per app, a shared base `TestCase`, a test settings module. |
+| `inja-packages` | Rules for changing a reusable, installable package. |
+| `inja-git` | Commit rules: stage only related files, short imperative subject, never push or rewrite history unless asked. |
+| `inja-token-saver` | Keeps shell, search, git and test output short to save tokens. |
+
+## Install
+
+### As a plugin
+
+In Claude Code:
+
+```
+/plugin marketplace add m-shoa/inja-skills
+/plugin install inja@inja-skills
+```
+
+### As personal skills
+
+Clone the repo and link the skills into `~/.claude/skills`:
+
+```sh
+git clone https://github.com/m-shoa/inja-skills.git
+cd inja-skills
+./install.sh
+```
+
+The script makes one symlink per skill, so a `git pull` updates them. It never overwrites a folder that is not a link.
+
+To install only some skills, copy their folders from `skills/` into `~/.claude/skills/`.
+
+## License
+
+[MIT](LICENSE)
