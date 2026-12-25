@@ -1,5 +1,6 @@
 {
   "name": "inja-skills",
+  "description": "Agent skills that set how an AI coding agent plans, writes, tests and commits code.",
   "owner": { "name": "Mostafa Shoa" },
   "plugins": [
     {
