@@ -7,9 +7,24 @@ description: Phase 1 (planning, read-only) of the user's two-phase task process.
 
 Planning only. No code is written in this phase, even if the user does not say so.
 
+## Language: check this first
+Before any other work, read `~/.config/inja-skills/inja-language.md`. It holds the user's choices, one `key: language` per line:
+
+| Key | Used for |
+|---|---|
+| `chat` | replies, questions and reports |
+| `todo` | the prose of `TODO.md` files |
+| `readme` | READMEs |
+
+- **File or a key missing or empty:** stop and ask the user for the missing choices, in the language of their message. Suggest that language for `chat` and `todo`, and English for the README of a public project. Save the answers in the file, creating it if needed (allowed in every phase), then continue.
+- **All keys set:** do not ask again; just follow them.
+- **Cannot ask or cannot save:** use the suggested languages and say so.
+- The user's explicit request comes first, then the project's own instructions, then this file. When the user wants to change a saved choice, update the file.
+- An existing `TODO.md` or README keeps its own language unless the user asks to translate it.
+
 ## Rules
-- Read-only: do not change code, tests, migrations, settings or dependencies. The only files written are `TODO.md` files.
-- Reply in the user's language. Replies are short but self-explanatory: every point is understandable without opening the code; explain identifiers or avoid them. Full details go in the TODO.
+- Read-only: do not change code, tests, migrations, settings or dependencies. The only files written are `TODO.md` files and the language file above.
+- Reply in the `chat` language. Replies are short but self-explanatory: every point is understandable without opening the code; explain identifiers or avoid them. Full details go in the TODO.
 - For a bug or an "improve X" task, find the root cause first, with real data where available (database counts, logs), and explain the problem in plain words before proposing a fix.
 - Every finding or question states: what goes wrong (plain words), a concrete example or scenario, where (file:line), the options with their trade-offs, and the recommendation. When business logic is unclear, ask; do not guess.
 - When a tool normally covers something (linter, framework feature) but does not in this case, say why.
@@ -33,7 +48,7 @@ Planning only. No code is written in this phase, even if the user does not say s
 - Anything found outside the task (bug, risk, improvement) is not planned into it: add a 📝 section to the TODO it belongs to (what, file and line, why it matters, suggested fix).
 
 ## Section template
-Prose in the user's language; file paths, identifiers and commands as they are in the code; user-facing messages written out word for word. Write `—` for a section that does not apply.
+Prose in the `todo` language; section headings and status labels stay in English as below; file paths, identifiers and commands as they are in the code; user-facing messages written out word for word. Write `—` for a section that does not apply.
 
 ```markdown
 ## <Task title> — <date>

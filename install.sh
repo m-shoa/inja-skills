@@ -16,3 +16,11 @@ for dir in "$src"/*/; do
     ln -s "${dir%/}" "$target"
     echo "linked $name"
 done
+
+# Copy the empty language file once; the skills save the user's answers in it.
+lang="$HOME/.config/inja-skills/inja-language.md"
+if [ ! -e "$lang" ]; then
+    mkdir -p "$(dirname "$lang")"
+    cp "$src/inja-language.md" "$lang"
+    echo "created $lang"
+fi

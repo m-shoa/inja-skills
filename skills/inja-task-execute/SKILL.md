@@ -7,6 +7,21 @@ description: Phase 2 (execution) of the user's two-phase task process. Use when 
 
 Carry out an approved plan from a `TODO.md`, in order, without re-planning.
 
+## Language: check this first
+Before any other work, read `~/.config/inja-skills/inja-language.md`. It holds the user's choices, one `key: language` per line:
+
+| Key | Used for |
+|---|---|
+| `chat` | replies, questions and reports |
+| `todo` | the prose of `TODO.md` files |
+| `readme` | READMEs |
+
+- **File or a key missing or empty:** stop and ask the user for the missing choices, in the language of their message. Suggest that language for `chat` and `todo`, and English for the README of a public project. Save the answers in the file, creating it if needed (allowed in every phase), then continue.
+- **All keys set:** do not ask again; just follow them.
+- **Cannot ask or cannot save:** use the suggested languages and say so.
+- The user's explicit request comes first, then the project's own instructions, then this file. When the user wants to change a saved choice, update the file.
+- An existing `TODO.md` or README keeps its own language unless the user asks to translate it.
+
 ## Before starting
 - Read the TODO index and the task's section. Continue from the first unticked step.
 - The TODO section is enough to start; earlier conversation is not needed. If this conversation already holds another task, suggest `/clear` before starting.
@@ -15,7 +30,7 @@ Carry out an approved plan from a `TODO.md`, in order, without re-planning.
 - Set the status to 🔨.
 
 ## While working
-- Change only the plan's target files and `TODO.md` files. Install nothing the plan does not name.
+- Change only the plan's target files, `TODO.md` files and the language file above. Install nothing the plan does not name.
 - Do not ask about what the plan already decides.
 
 | Situation | Action |
@@ -38,7 +53,7 @@ Carry out an approved plan from a `TODO.md`, in order, without re-planning.
 ## Finishing
 - All steps ticked, status 🧪, short notes (migrations, limits, what is not covered). The user sets ✔️ after their own test.
 - Write a changelog or release notes only when asked, in the format and version given.
-- Report in the user's language, leaving out empty parts:
+- Report in the `chat` language, leaving out empty parts:
   - **Changes:** one line per file, with a link.
   - **Tests:** new tests and the full-suite result, one line.
   - **Commits:** hashes.

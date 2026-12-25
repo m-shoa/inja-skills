@@ -43,6 +43,18 @@ To install only some skills, copy their folders from `skills/` into `~/.claude/s
 
 Copy the folders you want from `skills/` into the skills folder your tool reads. The `.claude-plugin/` folder is only for Claude Code and can be ignored.
 
+## Language
+
+The first time you use a skill that plans, reports or writes docs, it asks which language to use for chat, for `TODO.md` files and for READMEs. It asks once and saves the answers in `~/.config/inja-skills/inja-language.md`, which every project and session shares:
+
+```
+chat: Persian
+todo: Persian
+readme: English
+```
+
+To change a language, edit that file or tell the agent. Updating the skills does not touch it. `skills/inja-language.md` is only the empty template. Code comments and commit messages are always in English.
+
 ## License
 
 [MIT](LICENSE)

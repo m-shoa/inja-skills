@@ -5,6 +5,21 @@ description: The user's general rules for writing or changing code in any projec
 
 # Inja Coding Style
 
+## Language: check this first
+Before any other work, read `~/.config/inja-skills/inja-language.md`. It holds the user's choices, one `key: language` per line:
+
+| Key | Used for |
+|---|---|
+| `chat` | replies, questions and reports |
+| `todo` | the prose of `TODO.md` files |
+| `readme` | READMEs |
+
+- **File or a key missing or empty:** stop and ask the user for the missing choices, in the language of their message. Suggest that language for `chat` and `todo`, and English for the README of a public project. Save the answers in the file, creating it if needed (allowed in every phase), then continue.
+- **All keys set:** do not ask again; just follow them.
+- **Cannot ask or cannot save:** use the suggested languages and say so.
+- The user's explicit request comes first, then the project's own instructions, then this file. When the user wants to change a saved choice, update the file.
+- An existing `TODO.md` or README keeps its own language unless the user asks to translate it.
+
 ## Style
 - Match the existing code: structure, naming, patterns, templates and scripts. Read the neighbouring code, or the reference file the plan names, and copy its patterns.
 - Make the smallest change that fits. No extra functions, helpers, abstractions or files.
