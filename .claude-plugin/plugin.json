@@ -1,6 +1,6 @@
 {
   "name": "inja",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Coding, testing, git and task-planning rules for Claude Code, with extras for Django and reusable packages.",
   "author": { "name": "Mostafa Shoa" },
   "repository": "https://github.com/m-shoa/inja-skills",
