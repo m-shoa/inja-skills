@@ -3,7 +3,7 @@
   "owner": { "name": "Mostafa Shoa" },
   "plugins": [
     {
-      "name": "inja",
+      "name": "inja-skills",
       "source": "./",
       "description": "Coding, testing, git and task-planning rules for Claude Code, with extras for Django and reusable packages."
     }

@@ -22,7 +22,7 @@ They use the open [Agent Skills](https://agentskills.io) format (a folder with a
 
 ```
 /plugin marketplace add m-shoa/inja-skills
-/plugin install inja@inja-skills
+/plugin install inja-skills@inja-skills
 ```
 
 ### Claude Code: as personal skills
