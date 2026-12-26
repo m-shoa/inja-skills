@@ -4,6 +4,15 @@ Agent skills that set how an AI coding agent plans, writes, tests and commits co
 
 They use the open [Agent Skills](https://agentskills.io) format (a folder with a `SKILL.md`), so they work in [Claude Code](https://claude.com/claude-code) and in other tools that read that format.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/images/skills-flow-dark.svg">
+  <img src=".github/images/skills-flow-light.svg" alt="How the agent works: read the code, plan in TODO.md, wait for your approval, build and test one step at a time, commit each step, and stop to ask when the plan is unclear">
+</picture>
+
+<img src=".github/images/skills-demo.svg" width="100%" alt="Demo: asked to add a CSV export, the agent uses four skills to read the project and write a plan, then asks who can export. After approval, four more skills guide the build, the tests and one commit on dev">
+
+<sub>Shortened from a real Claude Code session.</sub>
+
 | Skill | What it does |
 |---|---|
 | `inja-task-plan` | Phase 1: reads the code, asks open questions and writes a resumable plan into `TODO.md` before any code is written. |
