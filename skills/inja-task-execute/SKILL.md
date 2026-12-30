@@ -50,6 +50,22 @@ Before any other work, read `~/.config/inja-skills/inja-language.md`. It holds t
 4. Run the whole test suite and the project's checks before every commit, at the lowest verbosity: never print passing tests; on failure, list the failing tests first, then read each error on its own. If they fail, do not commit; fix it within the task or stop.
 5. Commit that step on its own, with only its files. Never push.
 
+## Splitting work between agents
+Work alone by default: each extra agent starts with no context and costs tokens. Split only when the tool supports agents and at least two parts are large and independent.
+
+| Good to split | Keep in one agent |
+|---|---|
+| Searching or reading separate areas of a large codebase | Steps that need each other's result |
+| Steps with different files and an interface the plan already fixes | Edits to the same file, migrations, dependencies or shared settings |
+| An independent review of the finished diff | Small steps, quicker to do than to explain |
+
+- Before the first split, tell the user the parts and the number of agents, and wait for approval.
+- Give each agent everything it needs: the goal, the plan section's path, the files it may change, the contracts, the related tests and what to report back. It does not see this conversation.
+- No two agents change the same file. If they write at the same time, give each its own worktree when possible.
+- Agents do not commit, edit `TODO.md` or start other agents. The main agent does the first two.
+- An agent's report is not proof: the main agent reads the diff, resolves conflicts and runs the whole test suite, then ticks and commits each step on its own.
+- If an agent fails or meets something the plan does not decide, the normal Stop rules apply.
+
 ## Finishing
 - All steps ticked, status 🧪, short notes (migrations, limits, what is not covered). The user sets ✔️ after their own test.
 - Write a changelog or release notes only when asked, in the format and version given.
