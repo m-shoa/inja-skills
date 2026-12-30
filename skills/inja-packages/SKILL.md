@@ -50,6 +50,7 @@ Before any other work, read `~/.config/inja-skills/inja-language.md`. It holds t
 
 ## Docs and release
 - Every behaviour or settings change is reflected in the README.
+- The author's name and contact email are in the package metadata (e.g. `authors` in `pyproject.toml`) and in a short `## Author` section of the README, which also says where to report bugs and, privately, security problems. Take them from the existing metadata; if missing, ask the user, never guess or publish the git email unasked. If the package already sets `__author__`, set `__email__` next to it.
 - Say in the report when the change needs a version bump; bump the version or write a changelog only when asked.
 
 ## Tests
@@ -64,5 +65,6 @@ When asked to review or improve a package, check at least:
 - Settings: one namespaced setting with safe defaults, validated at startup (unknown keys, wrong types).
 - Names: one package prefix on every shared name (see Names).
 - Packaging: templates, static, translations and data files included, also in subfolders; no tests or runners shipped (checked by building it); declared language and framework versions match the code.
+- Author contact: name and email in the metadata and the README, the same in both.
 - Standalone tests with their own settings and runner, and a README that is short but complete, with upgrade steps for breaking changes.
 Also propose what is missing for the package to be complete, as separate items.
