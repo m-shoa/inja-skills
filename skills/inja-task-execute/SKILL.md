@@ -50,6 +50,8 @@ Before any other work, read `~/.config/inja-skills/inja-language.md`. It holds t
 4. Run the whole test suite and the project's checks before every commit, at the lowest verbosity: never print passing tests; on failure, list the failing tests first, then read each error on its own. If they fail, do not commit; fix it within the task or stop.
 5. Commit that step on its own, with only its files. Never push.
 
+If the plan's steps are in groups, finish one group, report only that group briefly, and wait for the user before the next one, unless they asked to run them all.
+
 ## Splitting work between agents
 Work alone by default: each extra agent starts with no context and costs tokens. Split only when the tool supports agents and at least two parts are large and independent.
 

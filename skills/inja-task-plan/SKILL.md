@@ -33,12 +33,23 @@ Before any other work, read `~/.config/inja-skills/inja-language.md`. It holds t
 ## Process
 1. Read the related code. Pick one existing file as the reference for each kind of change.
 2. Write a draft section in the TODO, with its open questions, status 📝.
-3. Show a short summary and the questions, then wait. Record every answer in the section.
+3. Show a short summary and the questions (for a grouped task, only the current group's), then wait. Record every answer in the section.
 4. Set ✅ only when the user approves and no open question is left. The plan is then locked: later changes go through this phase again.
-5. Large tasks (many independent findings): number the items, group them, and get approval group by group; each group gets its own Steps before any code.
+5. Large tasks (many independent findings): number the items, group them, and follow the section below; each group gets its own Steps before any code.
 6. Each item holds only its final decision: rewrite it in place when an answer changes it, never append. Before showing the plan, reread the whole section for contradictions and stale text.
 7. The section must be executable by a new session with no chat history: a short start guide, exact reference paths, exact test commands, and every setting or contract written out.
 8. After approval, suggest running the task in a fresh session (`/clear`), since the section is self-contained. When the user brings up an unrelated task mid-conversation, record it as 📝 and suggest a fresh session for it.
+
+## Large tasks: one group at a time
+Once the work has two or more groups, every later stage (analysis, questions, decisions, approval) covers one group per message. Headings for all the groups in one long message do not count.
+
+1. First message: only the list of groups, one line each with its number of items, and a suggested order. Save it in the TODO, then wait for the user to agree on the order.
+2. Then take the current group alone: its findings, suggestions and questions. Say where we are (e.g. "Group 3 of 10") and stop there.
+3. Record the answers in the TODO and mark the group's state. Move on when the group is settled or the user says to skip it; a skipped group stays open in the list.
+4. Something that belongs to another group: note it under that group in the TODO and bring it up there. If a decision affects several groups, ask it once, in the first group that needs it.
+5. A group too long for one short message is split into smaller parts.
+
+Show several groups together only when the user asks for it.
 
 ## TODO.md files
 - Location: the folder of the app, package or module the task belongs to. A task spanning several goes in the main one, with a one-line pointer in the others.
